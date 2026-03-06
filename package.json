@@ -1,0 +1,65 @@
+{
+  "name": "buscador",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Aplicación Buscador con Electron, React y backend.exe",
+  "author": "Data Tools",
+  "type": "module",
+  "main": "electron.js",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:backend\" \"npm:dev:frontend\" \"npm:dev:electron\"",
+    "dev:frontend": "vite",
+    "dev:backend": "start backend/backend.exe",
+    "dev:electron": "wait-on http://localhost:5173 && npx electron .",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "npx electron .",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^7.9.6"
+  },
+  "devDependencies": {
+    "electron": "^39.2.4",
+    "electron-builder": "^24.13.3",
+    "concurrently": "^8.2.2",
+    "vite": "^7.2.4",
+    "wait-on": "^7.0.1"
+  },
+  "build": {
+    "appId": "com.datatools.buscador",
+    "productName": "Buscador",
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "electron.js",
+      "backend/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/",
+        "to": "backend"
+      }
+    ],
+   "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico",
+      "sign": false,
+      "signingHashAlgorithms": [],
+      "publisherName": "",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "public/icon.ico",
+      "uninstallerIcon": "public/icon.ico",
+      "uninstallDisplayName": "Buscador",
+      "artifactName": "Buscador.exe"
+    }
+  }
+}
